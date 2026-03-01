@@ -1,0 +1,2 @@
+recursive-include src/pygrams/resources *.png
+recursive-include src/pygrams/templates *.j2

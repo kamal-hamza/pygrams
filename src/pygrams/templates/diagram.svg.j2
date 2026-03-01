@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {{ canvas.width }} {{ canvas.height }}" width="{{ canvas.width }}" height="{{ canvas.height }}">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#ffffff" />
+
+  <!-- Group Backgrounds -->
+  {% for group in groups %}
+  <g class="group-bg" transform="translate({{ group.x }}, {{ group.y }})">
+    <rect width="{{ group.width }}" height="{{ group.height }}" 
+          fill="rgba(241, 245, 249, 0.5)" stroke="#94a3b8" stroke-width="2" 
+          stroke-dasharray="6 4" rx="12" />
+  </g>
+  {% endfor %}
+
+  <!-- Edges -->
+  {% for edge in edges %}
+  <path d="{{ edge.path }}" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  {% endfor %}
+
+  <!-- Group Labels -->
+  {% for group in groups %}
+  <g class="group-label" transform="translate({{ group.x }}, {{ group.y }})">
+    <text x="15" y="25" font-family="sans-serif" font-size="14" font-weight="bold" fill="#475569" dominant-baseline="middle" paint-order="stroke" stroke="rgba(241, 245, 249, 1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{{ group.id }}</text>
+  </g>
+  {% endfor %}
+
+  {% for node in nodes %}
+  <g class="node" transform="translate({{ node.x }}, {{ node.y }})">
+    {% if node.icon %}
+    <image href="{{ node.icon }}" x="{{ (node.width - 40) / 2 }}" y="10" width="40" height="40" />
+    <text x="{{ node.width / 2 }}" y="{{ node.height + 10 }}" font-family="sans-serif" font-size="12" fill="#0f172a" dominant-baseline="middle" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{{ node.id }}</text>
+    {% else %}
+    <rect width="{{ node.width }}" height="{{ node.height }}" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+    <text x="{{ node.width / 2 }}" y="{{ node.height / 2 }}" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">{{ node.id }}</text>
+    {% endif %}
+  </g>
+  {% endfor %}
+</svg>

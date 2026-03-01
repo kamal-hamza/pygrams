@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygrams"
+version = "0.1.0"
+description = "A production-grade Python library for generating architecture diagrams."
+dependencies = [
+    "jinja2>=3.0.0",
+    "kiwisolver>=1.4.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
