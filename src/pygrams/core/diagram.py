@@ -11,6 +11,7 @@ from pygrams.core.node import Node
 from pygrams.core.edge import Edge
 from pygrams.core.grid import Grid
 from pygrams.core.group import Group
+from pygrams.core.router import OrthogonalRouter
 from pygrams.core import exporter
 
 class Diagram:
@@ -59,53 +60,6 @@ class Diagram:
     
     def solve(self) -> None:
         self.solver.updateVariables()
-        
-        
-    def _calculate_orthogonal_path(self, edge: Edge, padding: int, offset_x: float, offset_y: float) -> str:
-        # Source coordinates
-        s_cx: float = edge.source.center_x.value() - offset_x + padding / 2
-        s_cy: float = edge.source.center_y.value() - offset_y + padding / 2
-        s_left: float = edge.source.x.value() - offset_x + padding / 2
-        s_right: float = edge.source.right.value() - offset_x + padding / 2
-        s_top: float = edge.source.y.value() - offset_y + padding / 2
-        s_bottom: float = edge.source.bottom.value() - offset_y + padding / 2
-        
-        # Target coordinates
-        t_cx: float = edge.target.center_x.value() - offset_x + padding / 2
-        t_cy: float = edge.target.center_y.value() - offset_y + padding / 2
-        t_left: float = edge.target.x.value() - offset_x + padding / 2
-        t_right: float = edge.target.right.value() - offset_x + padding / 2
-        t_top: float = edge.target.y.value() - offset_y + padding / 2
-        t_bottom: float = edge.target.bottom.value() - offset_y + padding / 2
-
-        # Determine dominant direction (is it mostly horizontal or vertical?)
-        dx: float = t_cx - s_cx
-        dy: float = t_cy - s_cy
-
-        if abs(dx) > abs(dy):
-            # HORIZONTAL DOMINANT
-            if dx > 0:  # Target is to the right
-                start_x, start_y = s_right, s_cy
-                end_x, end_y = t_left, t_cy
-            else:       # Target is to the left
-                start_x, start_y = s_left, s_cy
-                end_x, end_y = t_right, t_cy
-            
-            mid_x: float = (start_x + end_x) / 2
-            path_d: str = f"M {start_x} {start_y} L {mid_x} {start_y} L {mid_x} {end_y} L {end_x} {end_y}"
-        else:
-            # VERTICAL DOMINANT
-            if dy > 0:  # Target is below
-                start_x, start_y = s_cx, s_bottom
-                end_x, end_y = t_cx, t_top
-            else:       # Target is above
-                start_x, start_y = s_cx, s_top
-                end_x, end_y = t_cx, t_bottom
-            
-            mid_y: float = (start_y + end_y) / 2
-            path_d: str = f"M {start_x} {start_y} L {start_x} {mid_y} L {end_x} {mid_y} L {end_x} {end_y}"
-            
-        return path_d
 
     def render(self, filename: str) -> None:
         self.solve()
@@ -160,8 +114,9 @@ class Diagram:
             })
 
         # Populate Edges
+        router = OrthogonalRouter(self.edges)
         for edge in self.edges:
-            path_d = self._calculate_orthogonal_path(edge, padding, min_x, min_y) 
+            path_d = router.route_edge(edge, padding, min_x, min_y) 
             context["edges"].append({
                 "path": path_d
             })

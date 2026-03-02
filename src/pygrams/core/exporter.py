@@ -53,55 +53,10 @@ def export_to_svg(diagram: 'Diagram', filename: str) -> None:
     svg_elements.append(f"<rect width='100%' height='100%' fill='#ffffff' />")
     
     # Loop through the edges and draw them 
+    from pygrams.core.router import OrthogonalRouter
+    router = OrthogonalRouter(diagram.edges)
     for edge in diagram.edges:
-        # Source coordinates
-        s_cx: float = edge.source.center_x.value() + padding / 2
-        s_cy: float = edge.source.center_y.value() + padding / 2
-        s_left: float = edge.source.x.value() + padding / 2
-        s_right: float = edge.source.right.value() + padding / 2
-        s_top: float = edge.source.y.value() + padding / 2
-        s_bottom: float = edge.source.bottom.value() + padding / 2
-        
-        # Target coordinates
-        t_cx: float = edge.target.center_x.value() + padding / 2
-        t_cy: float = edge.target.center_y.value() + padding / 2
-        t_left: float = edge.target.x.value() + padding / 2
-        t_right: float = edge.target.right.value() + padding / 2
-        t_top: float = edge.target.y.value() + padding / 2
-        t_bottom: float = edge.target.bottom.value() + padding / 2
-
-        # Determine dominant direction (is it mostly horizontal or vertical?)
-        dx: float = t_cx - s_cx
-        dy: float = t_cy - s_cy
-
-        if abs(dx) > abs(dy):
-            # HORIZONTAL DOMINANT
-            if dx > 0:  # Target is to the right
-                start_x, start_y = s_right, s_cy
-                end_x, end_y = t_left, t_cy
-            else:       # Target is to the left
-                start_x, start_y = s_left, s_cy
-                end_x, end_y = t_right, t_cy
-            
-            # Calculate halfway point for the "elbow"
-            mid_x: float = (start_x + end_x) / 2
-            
-            # SVG Path command: M(ove) to start, L(ine) to elbow 1, L(ine) to elbow 2, L(ine) to end
-            path_d: str = f"M {start_x} {start_y} L {mid_x} {start_y} L {mid_x} {end_y} L {end_x} {end_y}"
-        
-        else:
-            # VERTICAL DOMINANT
-            if dy > 0:  # Target is below
-                start_x, start_y = s_cx, s_bottom
-                end_x, end_y = t_cx, t_top
-            else:       # Target is above
-                start_x, start_y = s_cx, s_top
-                end_x, end_y = t_cx, t_bottom
-            
-            # Calculate halfway point for the "elbow"
-            mid_y: float = (start_y + end_y) / 2
-            
-            path_d: str = f"M {start_x} {start_y} L {start_x} {mid_y} L {end_x} {mid_y} L {end_x} {end_y}"
+        path_d = router.route_edge(edge, padding=padding, offset_x=0, offset_y=0)
 
         # Draw the path
         svg_elements.append(
