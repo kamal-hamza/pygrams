@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760.0 560.0' width='760.0' height='560.0'>
+  <rect x="220.0" y="390.0" width="340.0" height="150.0" fill="rgba(241, 245, 249, 0.5)" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" rx="12" />
+  <text x="235.0" y="415.0" font-family="sans-serif" font-size="14" font-weight="bold" fill="#475569" dominant-baseline="middle" text-anchor="start">Database Cluster</text>
+  <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5"
+            markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+        </marker>
+      </defs>
+<rect width='100%' height='100%' fill='#ffffff' />
+  <path d="M 300.0 80.0 L 300.0 130.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 264.0 190.0 L 264.0 240.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 240.0 270.0 L 140.0 270.0 L 140.0 252.0 L 120.0 252.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 360.0 260.0 L 380.0 260.0 L 380.0 255.0 L 480.0 255.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 300.0 300.0 L 300.0 316.0 A 4.0 4.0 0 0 1 300.0 324.0 L 300.0 356.0 A 4.0 4.0 0 0 1 300.0 364.0 L 300.0 450.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 360.0 280.0 L 380.0 280.0 L 380.0 316.0 A 4.0 4.0 0 0 1 380.0 324.0 L 380.0 360.0 L 640.0 360.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 120.0 288.0 L 140.0 288.0 L 140.0 480.0 L 250.0 480.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 120.0 264.0 L 140.0 264.0 L 140.0 320.0 L 410.0 320.0 L 410.0 270.0 L 480.0 270.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 480.0 285.0 L 410.0 285.0 L 410.0 356.0 A 4.0 4.0 0 0 1 410.0 364.0 L 410.0 380.0 L 370.0 380.0 L 370.0 465.0 L 350.0 465.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 288.0 190.0 L 288.0 240.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 312.0 190.0 L 312.0 240.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 336.0 190.0 L 336.0 240.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 350.0 480.0 L 370.0 480.0 L 370.0 470.0 L 430.0 470.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 430.0 490.0 L 370.0 490.0 L 370.0 495.0 L 350.0 495.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 640.0 380.0 L 380.0 380.0 L 380.0 360.0 L 140.0 360.0 L 140.0 276.0 L 120.0 276.0" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="270.0" y="20.0" width="60" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="300.0" y="50.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">User</text>
+  <rect x="240.0" y="130.0" width="120" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="300.0" y="160.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">Load Balancer</text>
+  <rect x="240.0" y="240.0" width="120" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="300.0" y="270.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">API Gateway</text>
+  <rect x="20.0" y="240.0" width="100" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="70.0" y="270.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">Auth Service</text>
+  <rect x="480.0" y="240.0" width="100" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="530.0" y="270.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">Redis Cache</text>
+  <rect x="250.0" y="450.0" width="100" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="300.0" y="480.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">Primary DB</text>
+  <rect x="430.0" y="450.0" width="100" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="480.0" y="480.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">Replica DB</text>
+  <rect x="640.0" y="340.0" width="100" height="60" fill="#e2e8f0" stroke="#475569" stroke-width="2" rx="8" />
+  <text x="690.0" y="370.0" font-family="sans-serif" font-size="14" fill="#0f172a" dominant-baseline="middle" text-anchor="middle">Payment API</text>
+</svg>

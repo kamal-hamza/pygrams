@@ -114,11 +114,11 @@ class Diagram:
             })
 
         # Populate Edges
-        router = OrthogonalRouter(self.edges)
+        router = OrthogonalRouter(self.edges, self.nodes)
+        edge_paths = router.route_all(padding, min_x, min_y)
         for edge in self.edges:
-            path_d = router.route_edge(edge, padding, min_x, min_y) 
             context["edges"].append({
-                "path": path_d
+                "path": edge_paths.get(edge, "")
             })
 
         # Render using Jinja2

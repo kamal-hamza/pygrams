@@ -6,10 +6,20 @@ if TYPE_CHECKING:
 
 def export_to_svg(diagram: 'Diagram', filename: str) -> None:
     diagram.solve()
+    
+    all_xs = [n.x.value() for n in diagram.nodes] + [g.x.value() for g in diagram.groups]
+    all_ys = [n.y.value() for n in diagram.nodes] + [g.y.value() for g in diagram.groups]
+    all_rights = [n.right.value() for n in diagram.nodes] + [g.right.value() for g in diagram.groups]
+    all_bottoms = [n.bottom.value() for n in diagram.nodes] + [g.bottom.value() for g in diagram.groups]
+    
+    min_x: float = min(all_xs) if all_xs else 0
+    min_y: float = min(all_ys) if all_ys else 0
+    max_r: float = max(all_rights) if all_rights else 0
+    max_b: float = max(all_bottoms) if all_bottoms else 0
+    
     padding: int = 40
-    # Find furthest right and bottom coordinates to determine canvas size
-    max_width: float = max(node.right.value() for node in diagram.nodes) + padding if diagram.nodes else padding
-    max_height: float = max(node.bottom.value() for node in diagram.nodes) + padding if diagram.nodes else padding
+    max_width: float = (max_r - min_x) + padding
+    max_height: float = (max_b - min_y) + padding
     
     # Build SVG content
     svg_elements: List[str] = []
@@ -22,8 +32,8 @@ def export_to_svg(diagram: 'Diagram', filename: str) -> None:
     )
             
     for group in sorted_groups:
-        gx: float = group.x.value() + padding / 2
-        gy: float = group.y.value() + padding / 2
+        gx: float = group.x.value() - min_x + padding / 2
+        gy: float = group.y.value() - min_y + padding / 2
         gw: float = group.width.value()
         gh: float = group.height.value()
         
@@ -54,9 +64,10 @@ def export_to_svg(diagram: 'Diagram', filename: str) -> None:
     
     # Loop through the edges and draw them 
     from pygrams.core.router import OrthogonalRouter
-    router = OrthogonalRouter(diagram.edges)
+    router = OrthogonalRouter(diagram.edges, diagram.nodes)
+    edge_paths = router.route_all(padding=padding, offset_x=min_x, offset_y=min_y)
     for edge in diagram.edges:
-        path_d = router.route_edge(edge, padding=padding, offset_x=0, offset_y=0)
+        path_d = edge_paths.get(edge, "")
 
         # Draw the path
         svg_elements.append(
@@ -66,10 +77,10 @@ def export_to_svg(diagram: 'Diagram', filename: str) -> None:
     
     # Loop through the nodes and draw them
     for node in diagram.nodes:
-        x: float = node.x.value()
-        y: float = node.y.value()
-        cx: float = node.center_x.value()
-        cy: float = node.center_y.value()
+        x: float = node.x.value() - min_x + padding / 2
+        y: float = node.y.value() - min_y + padding / 2
+        cx: float = node.center_x.value() - min_x + padding / 2
+        cy: float = node.center_y.value() - min_y + padding / 2
         
         if getattr(node, "icon_path", None):
             # We draw the image, and put the text label underneath it
@@ -91,7 +102,7 @@ def export_to_svg(diagram: 'Diagram', filename: str) -> None:
             
             # The label text (placed at the bottom of the node)
             svg_elements.append(
-                f'  <text x="{cx}" y="{node.bottom.value() + padding/2 - 10}" '
+                f'  <text x="{cx}" y="{node.bottom.value() - min_y + padding/2 - 10}" '
                 f'font-family="sans-serif" font-size="12" fill="#0f172a" '
                 f'dominant-baseline="middle" text-anchor="middle">{node.id}</text>'
             )
